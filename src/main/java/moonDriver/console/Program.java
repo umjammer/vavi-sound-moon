@@ -111,7 +111,7 @@ public class Program {
             String destFileName = "";
             if (!isNullOrEmpty(srcFile)) {
                 destFileName = Path.of(srcFile).toAbsolutePath().getParent().resolve(
-                        String.format("%s%s", getFileNameWithoutExtension(srcFile), Common.objExtension)
+                        "%s%s".formatted(getFileNameWithoutExtension(srcFile), Common.objExtension)
                 ).toString();
             }
 
