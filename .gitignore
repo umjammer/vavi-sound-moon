@@ -341,4 +341,4 @@ healthchecksdb
 output
 tmp/
 local.properties
-AGENTS.md
+SESSION.md
