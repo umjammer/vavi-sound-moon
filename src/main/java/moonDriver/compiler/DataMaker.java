@@ -3736,7 +3736,7 @@ on_error:
                         fp.add(new MmlDatum2("\tdw\t$%04x\n".formatted(s), -1, (byte) s, -1, (byte) (s >> 8)));
                         s = (short) (tbl[i][k + 3] & 0xffff);
                         fp.add(new MmlDatum2("\tdw\t%d\n".formatted(s), -1, (byte) s, -1, (byte) (s >> 8)));
-                        fp.add(new MmlDatum2(String.format("\tdb\t%02x,%02x,%02x,%02x,%02x\n",
+                        fp.add(new MmlDatum2("\tdb\t%02x,%02x,%02x,%02x,%02x\n".formatted(
                                 tbl[i][k + 4] & 0xff,
                                 tbl[i][k + 5] & 0xff,
                                 tbl[i][k + 6] & 0xff,
@@ -3897,12 +3897,12 @@ on_error:
         for (int i = 0; i < max; i++) {
             byte b1 = (byte) tbl[i][1];
             byte b2 = (byte) (tbl[i][3] | 0x80);
-            fp.add(new MmlDatum2(String.format("\tdb\t%02x,$84,%02x,$85,$00,$87,$80,$88\n", b1, b2),
+            fp.add(new MmlDatum2("\tdb\t%02x,$84,%02x,$85,$00,$87,$80,$88%n".formatted(b1, b2),
                     -1, b1, -1, 0x84, -1, b2, -1, 0x85, -1, 0x00, -1, 0x87, -1, 0x80, -1, 0x88));
             b1 = (byte) tbl[i][4];
             b2 = (byte) (tbl[i][2] & 0x00ff);
             byte b3 = (byte) ((tbl[i][2] % 0x0f00) >> 8);
-            fp.add(new MmlDatum2(String.format("\tdb\t%02x,$86,%02x,$87,%02x,$ff,$00,$00\n", b1, b2, b3),
+            fp.add(new MmlDatum2("\tdb\t%02x,$86,%02x,$87,%02x,$ff,$00,$00%n".formatted(b1, b2, b3),
                     -1, b1, -1, 0x86, -1, b2, -1, 0x87, -1, b3, -1, 0xff, -1, 0x00, -1, 0x00));
         }
     }
@@ -4297,26 +4297,26 @@ on_error:
         // text
         t = "TITLE_TEXT\t.macro";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
-        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(song_name), -1, String.format("\"%s\",$00", song_name)));
+        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(song_name), -1, "\"%s\",$00".formatted(song_name)));
         t = "\t.endm";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
 
         t = "COMPOSER_TEXT\t.macro";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
-        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(composer), -1, String.format("\"%s\",$00", composer)));
+        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(composer), -1, "\"%s\",$00".formatted(composer)));
         t = "\t.endm";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
 
         t = "MAKER_TEXT\t.macro";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
-        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(maker), -1, String.format("\"%s\",$00", maker)));
+        fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(maker), -1, "\"%s\",$00".formatted(maker)));
         t = "\t.endm";
         fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
 
         if (use_pcm != 0) {
             t = "PCMFILE\t.macro";
             fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
-            fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(pcm_name), -1, String.format("\"%s\",$00", pcm_name)));
+            fp.add(new MmlDatum2("\tdb\t\"%s\",$00\n".formatted(pcm_name), -1, "\"%s\",$00".formatted(pcm_name)));
             t = "\t.endm";
             fp.add(new MmlDatum2("%s\n".formatted(t), -4, t));
         }
@@ -7119,7 +7119,7 @@ on_error:
 
             //putAsm(fp, MCK_DATA_END);
             putAsm(fp, MCK.MCK_GOTO.v);
-            fp.add(new MmlDatum2("\n\tdb\tbank(%s)\n".formatted(loop_point_label), -3, String.format("bank(%s)", loop_point_label)));
+            fp.add(new MmlDatum2("\n\tdb\tbank(%s)\n".formatted(loop_point_label), -3, "bank(%s)".formatted(loop_point_label)));
             bank_usage[curr_bank]++;
             fp.add(new MmlDatum2("\tdw\t%s\n".formatted(loop_point_label), -3, loop_point_label));
             bank_usage[curr_bank] += 2;
@@ -7299,10 +7299,10 @@ on_error:
                         byte b2 = (byte) pitch_mod_tbl[i][2];
                         byte b3 = (byte) pitch_mod_tbl[i][3];
                         byte b4 = (byte) pitch_mod_tbl[i][4];
-                        efFp.add(new MmlDatum2(String.format("\tdb\t$%02x,$%02x,$%02x,$%02x\n", b1, b2, b3, b4),
+                        efFp.add(new MmlDatum2("\tdb\t$%02x,$%02x,$%02x,$%02x%n".formatted(b1, b2, b3, b4),
                                 -1, b1, -1, b2, -1, b3, -1, b4));
                     } else {
-                        efFp.add(new MmlDatum2("\tdb\t$00,$00,$00,$00\n", -1, 0x00, -1, 0x00, -1, 0x00, -1, 0x00));
+                        efFp.add(new MmlDatum2("\tdb\t$00,$00,$00,$00%n", -1, 0x00, -1, 0x00, -1, 0x00, -1, 0x00));
                     }
                 }
                 efFp.add(new MmlDatum2("\n", 0));

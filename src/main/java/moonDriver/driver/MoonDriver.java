@@ -1,7 +1,6 @@
 package moonDriver.driver;
 
 import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.util.function.Consumer;
 
 import moonDriver.common.Common;
